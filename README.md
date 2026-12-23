@@ -1,14 +1,22 @@
 # Revenue Routing Lab
 
-A GTM intake and routing simulation by Michael Abera, built with AI-assisted coding.
+Interactive Next.js + TypeScript playground demonstrating deterministic GTM and commercial-funding intake triage with zero PII and human-in-the-loop guardrails.
 
-This is an early scaffold, not yet an interactive demo. Do not submit real customer data. Funding intake is triage, not an automated credit or underwriting decision.
+- **Live Demo:** https://revenue-routing-lab.vercel.app/
+- **Portfolio:** https://michael-abera-portfolio.vercel.app?utm_source=github&utm_medium=revenue_routing_lab
 
-Requires Node.js 20.9 or later.
+## Architecture
 
-```sh
-npm ci
-npm run dev
+```mermaid
+flowchart LR
+  A[Fictional Intake Scenario] --> B[Deterministic Router]
+  B --> C[Route Decision + Missing-Info Checklist]
+  B --> D[Simulated HubSpot Record]
+  B --> E[Template Follow-Up + Async Handoff Brief]
 ```
 
-Open http://localhost:3000.
+## Boundaries & Guardrails
+- **Simulated / fictional data only:** No live CRM writes, no browser API keys, and no PII.
+- **Not an underwriting decision:** Funding and restructuring intakes require human review.
+- **Stack constraints:** Built for lean local runs on macOS without heavy databases or excluded enterprise tools.
+- **Verification:** Typecheck, tests, and production build checks run prior to merge.
