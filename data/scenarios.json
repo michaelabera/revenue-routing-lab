@@ -1,0 +1,18 @@
+{
+  "enterprise-inbound": {
+    "route": "sales_assisted",
+    "requiredDocuments": []
+  },
+  "self-serve": {
+    "route": "self_serve",
+    "requiredDocuments": []
+  },
+  "partner-referral": {
+    "route": "partner",
+    "requiredDocuments": ["partner_agreement"]
+  },
+  "funding-intake": {
+    "route": "funding_review",
+    "requiredDocuments": ["business_registration", "financial_statements"]
+  }
+}
