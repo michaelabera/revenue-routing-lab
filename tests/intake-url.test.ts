@@ -32,6 +32,16 @@ test("invalid or untrusted configured URLs safely fall back to the published for
   assert.notEqual(DEFAULT_TALLY_INTAKE_URL, PORTFOLIO_URL);
 });
 
+test("valid configured form overrides the default; absent or malformed values preserve the original intake", () => {
+  const override = "https://tally.so/r/DemoFeedback123";
+
+  assert.equal(getIntakeUrl(override), override);
+  assert.equal(getIntakeUrl(undefined), "https://tally.so/r/5X4rRv");
+  assert.equal(getIntakeUrl(""), "https://tally.so/r/5X4rRv");
+  assert.equal(getIntakeUrl("not a URL"), "https://tally.so/r/5X4rRv");
+  assert.equal(getIntakeUrl("https://example.test/r/DemoFeedback123"), "https://tally.so/r/5X4rRv");
+});
+
 test("Founders CTA uses the validated public environment variable without a dead anchor", () => {
   const page = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
   assert.match(page, /href=\{TALLY_INTAKE_URL\}/);

@@ -1,7 +1,49 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { redactIntake, routeIntake } from "../lib/routing-contract.ts";
 import { createHandoff } from "../lib/handoff.ts";
+
+test("scenario and route labels stay in parity with the routing data", () => {
+  const scenarios = JSON.parse(
+    readFileSync(new URL("../data/scenarios.json", import.meta.url), "utf8"),
+  ) as Record<string, { route: string; requiredDocuments: string[] }>;
+  const picker = readFileSync(
+    new URL("../components/ScenarioPicker.tsx", import.meta.url),
+    "utf8",
+  );
+  const workflow = readFileSync(
+    new URL("../components/WorkflowResult.tsx", import.meta.url),
+    "utf8",
+  );
+  const scenarioLabels: Record<string, string> = {
+    "enterprise-inbound": "Enterprise inbound",
+    "smb-gtm-automation": "SMB GTM automation",
+    "self-serve": "Self-serve signup",
+    "partner-referral": "Partner referral",
+    "funding-intake": "Funding intake",
+    "commercial-finance-restructuring": "Commercial finance restructuring",
+  };
+  const routeLabels: Record<string, string> = {
+    sales_assisted: "Sales-assisted",
+    self_serve: "Self-serve",
+    partner: "Partner team",
+    funding_review: "Funding intake triage",
+    manual_review: "Manual review",
+  };
+
+  assert.deepEqual(Object.keys(scenarios).sort(), Object.keys(scenarioLabels).sort());
+  for (const [scenarioId, label] of Object.entries(scenarioLabels)) {
+    assert.ok(picker.includes(`id: "${scenarioId}", label: "${label}"`), scenarioId);
+    const { route, requiredDocuments } = scenarios[scenarioId];
+    assert.ok(Object.hasOwn(routeLabels, route), `${scenarioId} has unknown route ${route}`);
+    const result = routeIntake({ scenarioId, submittedDocuments: requiredDocuments });
+    assert.equal(result.route, route, scenarioId);
+    assert.ok(workflow.includes(`${route}: "${routeLabels[route]}"`), route);
+  }
+  assert.ok(workflow.includes('funding_review: "Funding intake triage"'));
+  assert.ok(workflow.includes('manual_review: "Manual review"'));
+});
 
 test("routes enterprise, SMB automation, and restructuring for human review", () => {
   for (const [scenarioId, route] of [
