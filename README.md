@@ -4,7 +4,7 @@ Turn fictional GTM and commercial-finance intake into deterministic, review-read
 
 **[Live demo](https://revenue-routing-lab.vercel.app/)** · **[CI](https://github.com/michaelabera/revenue-routing-lab/actions/workflows/ci.yml)** · **[Portfolio](https://michael-abera-portfolio.vercel.app?utm_source=github&utm_medium=revenue_routing_lab)**
 
-Preview placeholder: `docs/assets/routing-preview.png` (not yet committed).
+![Fictional enterprise intake routed to a simulated, human-reviewed handoff](docs/assets/routing-preview.png)
 
 ## Architecture
 
