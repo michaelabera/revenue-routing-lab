@@ -1,9 +1,10 @@
 # Revenue Routing Lab
 
-Interactive Next.js + TypeScript playground demonstrating deterministic GTM and commercial-funding intake triage with zero PII and human-in-the-loop guardrails.
+Turn fictional GTM and commercial-finance intake into deterministic, review-ready routing handoffs without PII or live CRM writes.
 
-- **Live Demo:** https://revenue-routing-lab.vercel.app/
-- **Portfolio:** https://michael-abera-portfolio.vercel.app?utm_source=github&utm_medium=revenue_routing_lab
+**[Live demo](https://revenue-routing-lab.vercel.app/)** · **[CI](https://github.com/michaelabera/revenue-routing-lab/actions/workflows/ci.yml)** · **[Portfolio](https://michael-abera-portfolio.vercel.app?utm_source=github&utm_medium=revenue_routing_lab)**
+
+Preview placeholder: `docs/assets/routing-preview.png` (not yet committed).
 
 ## Architecture
 
@@ -14,6 +15,51 @@ flowchart LR
   B --> D[Simulated HubSpot Record]
   B --> E[Template Follow-Up + Async Handoff Brief]
 ```
+
+### Routing Contract Snapshot
+
+| Input State | Guardrail / Rule | Output Artifact |
+| --- | --- | --- |
+| Enterprise inbound or SMB GTM automation | Known scenario; human review required | `sales_assisted` handoff with trace ID |
+| Commercial finance restructuring with missing documents | Hold for missing information; no underwriting decision | `funding_review` preview with `needs_documents` checklist |
+| Duplicate flag or missing scenario | Duplicate takes precedence; hold for manual review | `manual_review` preview with status and missing fields |
+
+<details>
+<summary>Fictional intake → redacted export contract</summary>
+
+The raw example contains only fictional categorical data. Unknown fields are discarded; no CRM or webhook write occurs.
+
+```json
+{
+  "scenarioId": "commercial-finance-restructuring",
+  "submittedDocuments": ["business_registration"],
+  "duplicateContact": false,
+  "unusedField": "fictional-only"
+}
+```
+
+The simulated JSON export contains the decision, not the raw intake:
+
+```json
+{
+  "version": 1,
+  "traceId": "123e4567-e89b-42d3-a456-426614174000",
+  "simulation": true,
+  "destination": "hubspot_or_webhook_preview",
+  "scenarioId": "commercial-finance-restructuring",
+  "route": "funding_review",
+  "status": "needs_documents",
+  "missingFields": [],
+  "missingDocuments": ["financial_statements"],
+  "humanReviewRequired": true
+}
+```
+
+</details>
+
+### Trade-offs & Boundaries
+
+Deterministic allowlists keep exports small and auditable, but the demo does not detect duplicates, verify documents, or perform live integrations. `ready` means ready for human review, not automatic action. See the [routing spec](docs/routing-spec.md) for precedence and failure modes.
 
 ## Boundaries & Guardrails
 - **Simulated / fictional data only:** No live CRM writes, no browser API keys, and no PII.
