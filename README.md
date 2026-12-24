@@ -1,10 +1,18 @@
 # Revenue Routing Lab
 
-Turn fictional GTM and commercial-finance intake into deterministic, review-ready routing handoffs without PII or live CRM writes.
+A lightweight GTM and RevOps proof-of-work lab for founders, revenue teams, and hiring managers: turn fictional inbound, partner, and commercial-finance intake into deterministic, review-ready handoffs without PII or live CRM writes.
 
 **[Live demo](https://revenue-routing-lab.vercel.app/)** · **[CI](https://github.com/michaelabera/revenue-routing-lab/actions/workflows/ci.yml)** · **[Portfolio](https://michael-abera-portfolio.vercel.app?utm_source=github&utm_medium=revenue_routing_lab)**
 
 ![Fictional enterprise intake routed to a simulated, human-reviewed handoff](docs/assets/routing-preview.png)
+
+## What to evaluate
+
+- **Founders / revenue teams:** See how consistent intake rules, missing-document holds, and clear handoffs can support GTM workflow design.
+- **Recruiters / hiring managers:** Inspect the routing contract, traceable simulated export, and automated tests as evidence of RevOps and implementation skills.
+- **Try the demo:** Choose a fictional scenario, run the workflow, and inspect the proposed route, checklist, and handoff. Export the redacted JSON preview for human review; no messages or CRM/webhook writes occur.
+
+The Founders CTA in the demo is a separate commercial intake (default: Tally form `5X4rRv`), not a demo feedback questionnaire or part of the zero-PII simulation.
 
 ## Architecture
 
