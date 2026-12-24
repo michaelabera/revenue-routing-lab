@@ -4,9 +4,11 @@ import type { ScenarioId } from "../lib/router";
 
 const scenarioOptions: { id: ScenarioId; label: string }[] = [
   { id: "enterprise-inbound", label: "Enterprise inbound" },
+  { id: "smb-gtm-automation", label: "SMB GTM automation" },
   { id: "self-serve", label: "Self-serve signup" },
   { id: "partner-referral", label: "Partner referral" },
   { id: "funding-intake", label: "Funding intake" },
+  { id: "commercial-finance-restructuring", label: "Commercial finance restructuring" },
 ];
 
 interface ScenarioPickerProps {

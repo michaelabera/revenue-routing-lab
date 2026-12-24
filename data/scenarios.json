@@ -7,11 +7,19 @@
     "route": "self_serve",
     "requiredDocuments": []
   },
+  "smb-gtm-automation": {
+    "route": "sales_assisted",
+    "requiredDocuments": []
+  },
   "partner-referral": {
     "route": "partner",
     "requiredDocuments": ["partner_agreement"]
   },
   "funding-intake": {
+    "route": "funding_review",
+    "requiredDocuments": ["business_registration", "financial_statements"]
+  },
+  "commercial-finance-restructuring": {
     "route": "funding_review",
     "requiredDocuments": ["business_registration", "financial_statements"]
   }

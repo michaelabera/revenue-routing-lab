@@ -207,6 +207,23 @@ h4 {
   margin-top: 32px;
 }
 
+.handoff-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.handoff-preview {
+  max-height: 20rem;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 14px;
+  background: var(--wash);
+  border-radius: 10px;
+}
+
 .result-heading {
   display: flex;
   align-items: end;
