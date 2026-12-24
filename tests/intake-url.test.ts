@@ -1,13 +1,38 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { getIntakeUrl, PORTFOLIO_URL } from "../lib/intake-url.ts";
+import {
+  DEFAULT_TALLY_INTAKE_URL,
+  getIntakeUrl,
+  PORTFOLIO_URL,
+} from "../lib/intake-url.ts";
 
-test("Founders CTA uses a working fallback and accepts an HTTPS intake URL", () => {
-  for (const value of [undefined, "", "#", "javascript:alert(1)", "http://example.test", "https://user:pass@example.test"]) {
-    assert.equal(getIntakeUrl(value), PORTFOLIO_URL);
+test("Founders CTA defaults to the published Tally form and accepts valid Tally URLs", () => {
+  for (const value of [undefined, ""]) {
+    assert.equal(getIntakeUrl(value), DEFAULT_TALLY_INTAKE_URL);
   }
-  assert.equal(getIntakeUrl("https://tally.so/r/example"), "https://tally.so/r/example");
+  assert.equal(DEFAULT_TALLY_INTAKE_URL, "https://tally.so/r/5X4rRv");
+  assert.equal(getIntakeUrl("https://tally.so/r/5X4rRv"), DEFAULT_TALLY_INTAKE_URL);
+  assert.equal(getIntakeUrl("https://tally.so/r/Ab123/"), "https://tally.so/r/Ab123/");
+});
+
+test("invalid or untrusted configured URLs safely fall back to the published form", () => {
+  for (const value of [
+    "#",
+    "javascript:alert(1)",
+    "http://tally.so/r/5X4rRv",
+    "https://user:pass@tally.so/r/5X4rRv",
+    "https://example.test/r/5X4rRv",
+    "https://tally.so/",
+    "https://tally.so/r/5X4rRv?redirect=https://example.test",
+  ]) {
+    assert.equal(getIntakeUrl(value), DEFAULT_TALLY_INTAKE_URL);
+  }
+  assert.notEqual(DEFAULT_TALLY_INTAKE_URL, "#");
+  assert.notEqual(DEFAULT_TALLY_INTAKE_URL, PORTFOLIO_URL);
+});
+
+test("Founders CTA uses the validated public environment variable without a dead anchor", () => {
   const page = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
   assert.match(page, /href=\{TALLY_INTAKE_URL\}/);
   assert.match(page, /getIntakeUrl\(process\.env\.NEXT_PUBLIC_TALLY_INTAKE_URL\)/);
